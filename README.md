@@ -62,6 +62,22 @@ with `public_repo` scope for public repos, `repo` for private).
 - **Synthesis:** a second LLM pass pulls top-level findings cross-cutting the
   per-file notes.
 
+## Live agent view
+
+The Streamlit UI is built to make the agent's work visible, not just signal
+that "something is happening on the backend":
+
+- **Triage step** shows the LLM's reasoning plus a one-line rationale for
+  every file it picks.
+- **Per-file reviews** stream in token-by-token into their own expanders.
+- **Final synthesis** also streams live.
+- **Sidebar** has a timestamped agent log, live metrics
+  (files, tokens, elapsed, tok/s), and a collapsible preview of the prompt
+  the agent is currently sending.
+
+A Playwright driver script in `scripts/record_demo.py` reproduces the demo
+end-to-end and records a `.webm` of the full flow.
+
 ## Verified working
 
 Tested end-to-end against a real public PR:

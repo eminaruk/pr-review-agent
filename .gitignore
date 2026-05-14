@@ -6,3 +6,11 @@ __pycache__/
 venv/
 .DS_Store
 *.egg-info/
+
+# Local artifacts from running the app or the demo recorder
+streamlit.log
+streamlit.err
+demo.webm
+demo*.png
+_pw_video_raw/
+
